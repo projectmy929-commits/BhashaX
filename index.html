@@ -19,6 +19,7 @@ select{padding:10px;border:1px solid var(--line);border-radius:9px;background:wh
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
 <header><div><h1>📘 BhashaX <span class="version">V2</span></h1><p>English PDF ko Hindi mein padhein, translate karein aur export karein.</p></div></header>
@@ -33,7 +34,7 @@ select{padding:10px;border:1px solid var(--line);border-radius:9px;background:wh
 <h2>2. अनुवाद और export</h2>
 <label for="fontSize">Preview text size</label><select id="fontSize"><option value="14">छोटा</option><option value="16" selected>सामान्य</option><option value="19">बड़ा</option><option value="22">बहुत बड़ा</option></select>
 <div class="row"><button id="translate" disabled>हिंदी अनुवाद करें</button><button class="secondary" id="retry" disabled>असफल पेज फिर करें</button></div>
-<div class="row"><button class="secondary" id="txt" disabled>TXT डाउनलोड</button><button class="secondary" id="print" disabled>PDF के रूप में सेव / Print</button></div>
+<div class="row"><button class="secondary" id="txt" disabled>TXT डाउनलोड</button><button class="secondary" id="pdf" disabled>पूरा Hindi PDF डाउनलोड</button></div>
 <p class="muted">Print दबाएँ → Android print menu में “Save as PDF” चुनें।</p>
 </section>
 <section class="card"><div class="pagehead"><h2>3. पेज परिणाम</h2><span id="count" class="muted">0 पेज</span></div><div id="out">अभी कोई PDF नहीं चुनी गई।</div></section>
@@ -44,7 +45,7 @@ select{padding:10px;border:1px solid var(--line);border-radius:9px;background:wh
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=id=>document.getElementById(id);let sourceFile=null,pages=[],translated=[],failed=new Set(),busy=false;
 function status(s,p){$('status').textContent=s;if(p!==undefined)$('progress').value=p;}
-function buttons(){const has=pages.length>0,done=translated.some(Boolean);$('translate').disabled=!has||busy||!navigator.onLine;$('retry').disabled=!failed.size||busy||!navigator.onLine;$('txt').disabled=!done;$('print').disabled=!done;$('reset').disabled=!sourceFile;}
+function buttons(){const has=pages.length>0,done=translated.some(Boolean);$('translate').disabled=!has||busy||!navigator.onLine;$('retry').disabled=!failed.size||busy||!navigator.onLine;$('txt').disabled=!done;$('pdf').disabled=!done;$('reset').disabled=!sourceFile;}
 function networkStatus(){const online=navigator.onLine;$('net').textContent=online?'🟢 Internet connected — Online OCR और Hindi translation उपलब्ध हैं।':'🔴 Internet नहीं है — Online OCR और Hindi translation बंद हैं। Internet जुड़ने पर फिर कोशिश करें।';buttons();}
 window.addEventListener('online',networkStatus);window.addEventListener('offline',networkStatus);networkStatus();
 function render(){ $('count').textContent=pages.length+' পেজ';$('out').innerHTML=pages.map((p,i)=>'<article class="page"><div class="pagehead"><b>पेज '+(i+1)+' · '+(translated[i]?'हिंदी':failed.has(i)?'अनुवाद असफल':'English')+'</b><button class="secondary no-print" data-copy="'+i+'">कॉपी</button></div><pre></pre></article>').join('');[...$('out').querySelectorAll('pre')].forEach((el,i)=>el.textContent=translated[i]||pages[i]);$('out').querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const i=Number(b.dataset.copy);await navigator.clipboard.writeText(translated[i]||pages[i]);b.textContent='कॉपी हुआ';});$('out').querySelectorAll('pre').forEach(el=>el.style.fontSize=$('fontSize').value+'px');buttons();}
@@ -60,6 +61,6 @@ $('translate').onclick=()=>runTranslation(pages.map((_,i)=>i).filter(i=>!transla
 $('retry').onclick=()=>runTranslation([...failed]);
 function exportText(){return translated.map((t,i)=>'पेज '+(i+1)+'\n\n'+(t||'[अनुवाद उपलब्ध नहीं]')).join('\n\n-----------------------------\n\n');}
 $('txt').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([exportText()],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='BhashaX-Hindi-Translation.txt';a.click();URL.revokeObjectURL(u);};
-$('print').onclick=()=>{if(!translated.some(Boolean))return;const w=window.open('','_blank');if(!w){status('Popup blocked. Browser settings में pop-ups allow करें।');return;}const safe=translated.map((t,i)=>'<section><h2>पेज '+(i+1)+'</h2><p>'+escapeHtml(t||'[अनुवाद उपलब्ध नहीं]').replace(/\n/g,'<br>')+'</p></section>').join('');w.document.open();w.document.write('<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>BhashaX Hindi PDF</title><style>body{font:16px/1.7 system-ui,"Noto Sans Devanagari",sans-serif;margin:24px;color:#111}section{break-after:page;page-break-after:always}h2{font-size:18px;border-bottom:1px solid #ddd;padding-bottom:8px}@media print{body{margin:16mm}}</style></head><body>'+safe+'</body></html>');w.document.close();w.onload=()=>setTimeout(()=>w.print(),400);};
+$('pdf').onclick=async()=>{if(!translated.some(Boolean)||busy)return;const btn=$('pdf');btn.disabled=true;status('पूरा Hindi PDF तैयार हो रहा है…');const box=document.createElement('div');box.lang='hi';box.style.cssText='position:fixed;left:-10000px;top:0;width:794px;background:#fff;color:#111;padding:38px;font:16px/1.8 system-ui,"Noto Sans Devanagari",sans-serif';box.innerHTML=translated.map((t,i)=>'<section style="min-height:1000px;page-break-after:always;break-after:page"><h2 style="font-size:18px;border-bottom:1px solid #ddd;padding-bottom:8px">पेज '+(i+1)+'</h2><div style="white-space:pre-wrap;overflow-wrap:anywhere">'+escapeHtml(t||'[अनुवाद उपलब्ध नहीं]')+'</div></section>').join('');document.body.appendChild(box);try{await html2pdf().set({margin:[10,10,10,10],filename:'BhashaX-Hindi-Complete.pdf',image:{type:'jpeg',quality:0.96},html2canvas:{scale:1.5,useCORS:true,backgroundColor:'#ffffff'},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'},pagebreak:{mode:['css','legacy']}}).from(box).save();status('पूरा Hindi PDF डाउनलोड हो गया।');}catch(e){status('PDF बनाने में समस्या: '+e.message);}finally{box.remove();btn.disabled=false;buttons();}};
 function escapeHtml(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 </script></body></html>
