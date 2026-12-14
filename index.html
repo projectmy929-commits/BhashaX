@@ -2,7 +2,7 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173b35"><title>BhashaX V2 — PDF Hindi Translator</title>
+<meta name="theme-color" content="#173b35"><title>BhashaX V3 — PDF Hindi Translator</title>
 <style>
 :root{--ink:#173b35;--muted:#61736d;--paper:#fffdf7;--line:#dce6dc;--accent:#d47b43}
 *{box-sizing:border-box}body{margin:0;background:#f2f5ee;color:var(--ink);font:16px system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
@@ -22,7 +22,7 @@ select{padding:10px;border:1px solid var(--line);border-radius:9px;background:wh
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 </head>
 <body>
-<header><div><h1>📘 BhashaX <span class="version">V2</span></h1><p>English PDF ko Hindi mein padhein, translate karein aur export karein.</p></div></header>
+<header><div><h1>📘 BhashaX <span class="version">V3</span></h1><p>English PDF ko Hindi mein padhein, translate karein aur export karein.</p></div></header>
 <main>
 <section class="card no-print">
 <h2>1. PDF चुनें</h2><input class="file" id="file" type="file" accept="application/pdf">
@@ -38,9 +38,9 @@ select{padding:10px;border:1px solid var(--line);border-radius:9px;background:wh
 <p class="muted">Layout PDF में मूल पेज की तस्वीरें/डिज़ाइन रखकर पहचाने गए English text पर Hindi overlay होगा।</p>
 </section>
 <section class="card"><div class="pagehead"><h2>3. पेज परिणाम</h2><span id="count" class="muted">0 पेज</span></div><div id="out">अभी कोई PDF नहीं चुनी गई।</div></section>
-<section class="card no-print"><h2>V2 में क्या नया है?</h2><ul><li>पेज-वार OCR और अनुवाद की प्रगति</li><li>असफल पेज को दोबारा translate करने का विकल्प</li><li>पेज से टेक्स्ट कॉपी करना</li><li>TXT export और browser Print → Save as PDF</li><li>पढ़ने के लिए text size बदलना</li></ul>
-<div class="notice"><b>सीमाएँ:</b> यह संस्करण अनुवादित टेक्स्ट का PDF बनाता है, मूल PDF की हूबहू layout, फोटो, charts या table placement को recreate नहीं करता। OCR/translation के लिए internet चाहिए। Translation सार्वजनिक MyMemory सेवा पर निर्भर है और उसकी rate limits/availability बदल सकती है। OCR/translation के समय पेज का टेक्स्ट बाहरी सेवाओं को भेजा जाता है। संवेदनशील दस्तावेज़ अपलोड न करें।</div></section>
-</main><footer>BhashaX V2 • Free open-source starter</footer>
+<section class="card no-print"><h2>V3 में क्या नया है?</h2><ul><li>पेज-वार OCR और अनुवाद की प्रगति</li><li>असफल पेज को दोबारा translate करने का विकल्प</li><li>पेज से टेक्स्ट कॉपी करना</li><li>मूल पेज की तस्वीरों पर OCR आधारित Hindi overlay वाला PDF export</li><li>सामान्य Hindi text PDF export</li><li>पढ़ने के लिए text size बदलना</li></ul>
+<div class="notice"><b>सीमाएँ:</b> Layout PDF विकल्प मूल पेज को image के रूप में रखता है और OCR से पहचानी गई English text lines पर सफेद पट्टी के साथ Hindi overlay करता है। तस्वीरें/डिज़ाइन आम तौर पर सुरक्षित रहते हैं, लेकिन OCR हर शब्द नहीं पकड़ सकता; Hindi की लंबाई/फ़ॉन्ट के कारण हूबहू spacing की गारंटी नहीं है। Export raster image आधारित A4 PDF है, editable text PDF नहीं। Online OCR/translation के लिए internet चाहिए। MyMemory की मुफ्त सेवा पर लगभग 5,000 characters/day की सीमा है; unlimited अनुवाद लागू नहीं है। पेज का टेक्स्ट बाहरी सेवाओं को भेजा जाता है—संवेदनशील दस्तावेज़ अपलोड न करें।</div></section>
+</main><footer>BhashaX V3 • Free open-source starter</footer>
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const $=id=>document.getElementById(id);let sourceFile=null,pages=[],translated=[],failed=new Set(),busy=false,layoutPages=[];
