@@ -54,7 +54,7 @@ export function extractPdfText(items = []) {
           Math.min(fontSize, previous.fontSize) * 0.2
         );
         const previousHasSpace = /[ \t\n]$/.test(output);
-        const nextIsPunctuation = /^[,.;:!?%)\\]}]/u.test(value);
+        const nextIsPunctuation = /^[,.;:!?%)\]}]/u.test(value);
         if (gap > spaceThreshold && !previousHasSpace && !nextIsPunctuation) {
           output += " ";
         }
@@ -62,7 +62,7 @@ export function extractPdfText(items = []) {
     } else if (previous && !hasGeometry && !previous.hasGeometry) {
       // Geometry is absent in some PDF producers. Preserve word separation
       // rather than joining unrelated text items into one long word.
-      if (!/[ \t\n]$/.test(output) && !/^[,.;:!?%)\\]}]/u.test(value)) {
+      if (!/[ \t\n]$/.test(output) && !/^[,.;:!?%)\]}]/u.test(value)) {
         output += " ";
       }
     }
