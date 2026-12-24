@@ -155,13 +155,12 @@ function allPagesTranslated() {
 
 function buttons() {
   const hasPages = pages.length > 0;
-  const hasTranslation = translated.some(text => Boolean(text));
   $("read").disabled = !sourceFile || busy;
   $("translate").disabled = !hasPages || busy || !navigator.onLine ||
     pages.every((text, index) => Boolean(translated[index]) || !text || text.startsWith("["));
   $("retry").disabled = !failed.size || busy || !navigator.onLine;
-  $("txt").disabled = !hasTranslation || busy;
-  $("pdf").disabled = !hasTranslation || busy;
+  $("txt").disabled = !allPagesTranslated() || busy;
+  $("pdf").disabled = !allPagesTranslated() || busy;
   $("layoutPdf").disabled = !sourceFile || !allPagesTranslated() || busy;
   $("reset").disabled = !sourceFile || busy;
 }
@@ -346,25 +345,26 @@ $("read").addEventListener("click", async () => {
 
       // Scanned PDFs can contain a tiny hidden page number/text layer.
       // OCR is used when the extracted text is too short to be useful.
+      let warning = "";
       if (pageText.replace(/\s/gu, "").length < 24) {
         try {
           const ocrText = await recognizePage(page);
           if (ocrText.length > pageText.length) pageText = ocrText;
-          else if (!ocrText) pageWarnings[number - 1] = "OCR से भी text नहीं मिला।";
+          else if (!ocrText) warning = "OCR से भी text नहीं मिला।";
         } catch (error) {
-          pageWarnings[number - 1] = error.message || "OCR पूरा नहीं हो सका।";
+          warning = error.message || "OCR पूरा नहीं हो सका।";
         }
       }
 
       if (!pageText.trim()) {
         pageText = "[इस पेज से पढ़ने योग्य text नहीं मिला।]";
-        pageWarnings[number - 1] = pageWarnings[number - 1] || "PDF में text layer नहीं मिली और OCR ने text नहीं पहचाना।";
+        warning = warning || "PDF में text layer नहीं मिली और OCR ने text नहीं पहचाना।";
       }
 
       pages.push(pageText);
       translated.push("");
       pageErrors.push("");
-      pageWarnings.push(pageWarnings[number - 1] || "");
+      pageWarnings.push(warning);
       render();
     }
 
@@ -466,7 +466,10 @@ async function translateOnePage(index) {
   const results = [];
   for (let chunkIndex = 0; chunkIndex < chunks.length; chunkIndex++) {
     const translatedChunk = await requestTranslationChunk(chunks[chunkIndex]);
-    results.push(translatedChunk);
+    // Translation services may trim chunk-edge whitespace. Reattach the
+    // original separator so adjacent translated chunks never join as one word.
+    const separator = chunks[chunkIndex].match(/\s+$/u)?.[0] || "";
+    results.push(translatedChunk.replace(/\s+$/u, "") + separator);
     if (chunkIndex < chunks.length - 1) await wait(700);
   }
   translated[index] = results.join("");
@@ -596,12 +599,12 @@ async function saveHtmlPdf(element, filename, scale) {
 }
 
 $("pdf").addEventListener("click", async () => {
-  if (!translated.some(Boolean) || busy) return;
+  if (!allPagesTranslated() || busy) return;
   busy = true;
   buttons();
   const box = document.createElement("div");
   box.className = "pdf-export";
-  const pagesWithTranslation = translated.map((text, index) => ({ text, index })).filter(item => item.text);
+  const pagesWithTranslation = translated.map((text, index) => ({ text, index }));
   pagesWithTranslation.forEach(item => {
     const section = addText(box, "section", "pdf-page");
     addText(section, "h2", "", "पेज " + (item.index + 1) + " · हिंदी अनुवाद");
