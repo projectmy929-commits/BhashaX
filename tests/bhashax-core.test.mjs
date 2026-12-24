@@ -1,5 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { extractPdfText, splitUtf8, utf8Length } from "../bhashax-core.mjs";
 
 function item(str, x, y, width, hasEOL = false) {
@@ -61,4 +65,23 @@ test("UTF-8 chunking does not split surrogate pairs or empty text", () => {
 
 test("UTF-8 chunking rejects unsafe limits", () => {
   assert.throws(() => splitUtf8("hello", 4), RangeError);
+});
+
+
+test("the browser module embedded in index.html is valid JavaScript", () => {
+  const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+  const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/u);
+  assert.ok(match, "index.html must contain one module script");
+
+  const directory = mkdtempSync(join(tmpdir(), "bhashax-module-check-"));
+  const filePath = join(directory, "app.mjs");
+  try {
+    writeFileSync(filePath, match[1], "utf8");
+    const result = spawnSync(process.execPath, ["--check", filePath], {
+      encoding: "utf8"
+    });
+    assert.equal(result.status, 0, result.stderr || result.stdout);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
 });
