@@ -113,7 +113,8 @@ export function splitUtf8(text, maxBytes = 420) {
     let piece = "";
     for (const character of Array.from(token)) {
       if (encoder.encode(piece + character).length > maxBytes) {
-        pushCurrent();
+        if (piece) chunks.push(piece);
+        piece = "";
       }
       piece += character;
     }
