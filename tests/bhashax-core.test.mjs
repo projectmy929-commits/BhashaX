@@ -70,7 +70,7 @@ test("UTF-8 chunking rejects unsafe limits", () => {
 
 test("the browser module embedded in index.html is valid JavaScript", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  const match = html.match(/<script type="module">([\\s\\S]*?)<\\/script>/u);
+  const match = html.match(/<script type="module">([\s\S]*?)<\/script>/u);
   assert.ok(match, "index.html must contain one module script");
 
   const directory = mkdtempSync(join(tmpdir(), "bhashax-module-check-"));
