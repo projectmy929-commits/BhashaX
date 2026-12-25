@@ -10,41 +10,41 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#173b35;--muted:#61736d;--paper:#fffdf7;--line:#dce6dc;--accent:#d47b43;--ok:#18734d;--warn:#79501c;--danger:#a33d35}
+:root{--ink:#f4f8f4;--muted:#afc0b3;--paper:#1d251f;--line:#3a4a3d;--accent:#b9e5c5;--ok:#85d397;--warn:#ffcf80;--danger:#ff9f9a;--bg:#111713;--field:#151d17;--mint:#c7e8cd;--mintInk:#182d1d}
 *{box-sizing:border-box}
 html{font-family:"Noto Sans Devanagari","Nirmala UI","Arial Unicode MS",sans-serif}
-body{margin:0;background:#f2f5ee;color:var(--ink);font:16px/1.55 "Noto Sans Devanagari","Nirmala UI","Arial Unicode MS",sans-serif;letter-spacing:normal;word-spacing:normal}
-header{background:linear-gradient(120deg,#153c35,#276052);color:white;padding:24px 18px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:16px/1.55 "Noto Sans Devanagari","Nirmala UI","Arial Unicode MS",sans-serif;letter-spacing:normal;word-spacing:normal}
+header{background:linear-gradient(120deg,#111713,#263b2b);color:white;padding:24px 18px}
 header>div,main{max-width:920px;margin:auto}
 h1{margin:0;font-size:28px;line-height:1.35;letter-spacing:normal}
-header p{margin:7px 0 0;color:#dcebe3}
+header p{margin:7px 0 0;color:#c9dfce}
 .version{font-size:12px;background:#ffffff24;border:1px solid #ffffff55;border-radius:20px;padding:4px 9px;margin-left:8px}
 main{padding:18px}
-.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 5px 20px #173b350b}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:16px;box-shadow:0 8px 24px #00000030}
 h2{font-size:19px;margin:0 0 12px;line-height:1.5}
 label{display:block;font-weight:650;margin:12px 0 7px}
-.file{width:100%;padding:14px;border:1px dashed #9eb6a7;border-radius:12px;background:#f8fbf5}
-button{border:0;border-radius:11px;padding:12px 15px;margin:9px 6px 0 0;background:var(--ink);color:white;font-weight:650;font-size:14px;font-family:inherit}
-button.secondary{background:#e6eee5;color:var(--ink)}
+.file{width:100%;padding:14px;border:1px dashed #66836d;border-radius:14px;background:var(--field);color:var(--ink)}
+button{border:0;border-radius:13px;padding:12px 15px;margin:9px 6px 0 0;background:#438557;color:white;font-weight:650;font-size:14px;font-family:inherit}
+button.secondary{background:var(--mint);color:var(--mintInk)}
 button:disabled{opacity:.42}
 .row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1;min-width:130px}
 .muted{color:var(--muted);font-size:13px}
 #status{white-space:pre-wrap;color:var(--muted);margin-top:12px;font-size:14px;min-height:22px}
-progress{width:100%;height:9px;margin-top:12px;accent-color:#276052}
-.notice{background:#f5eee2;border-radius:12px;padding:12px;color:#6b4d2d;font-size:13px;line-height:1.65;margin-top:12px}
-.notice.info{background:#eaf2ed;color:#31584a}
-.notice.error{background:#f9e9e6;color:#843c35}
+progress{width:100%;height:9px;margin-top:12px;accent-color:#b9e5c5}
+.notice{background:#2b3026;border:1px solid #4b5845;border-radius:14px;padding:12px;color:#e7d7b6;font-size:13px;line-height:1.65;margin-top:12px}
+.notice.info{background:#20372a;border-color:#3c6247;color:#c8e4ce}
+.notice.error{background:#3b2422;border-color:#69413c;color:#ffc4bd}
 .page{border-top:1px solid var(--line);padding:16px 0}
 .pagehead{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .pagehead b{font-size:15px}
-.resultLabel{font-size:12px;font-weight:700;color:#52645d;margin:12px 0 5px}
-.resultText{display:block;width:100%;margin:0;padding:12px;border-radius:10px;background:#f4f7f1;border:1px solid #e5ebe1;color:#1f322c;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;text-align:start;unicode-bidi:plaintext;letter-spacing:0!important;word-spacing:normal!important;font:16px/1.85 "Noto Sans Devanagari","Nirmala UI","Arial Unicode MS",sans-serif;font-kerning:normal;font-variant-ligatures:normal}
-.resultText.translated{background:#f0f6ed;border-color:#dbe8d8;color:#182b23}
+.resultLabel{font-size:12px;font-weight:700;color:#b9d6c0;margin:12px 0 5px}
+.resultText{display:block;width:100%;margin:0;padding:12px;border-radius:12px;background:#151d17;border:1px solid #3a4a3d;color:#eff5ef;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;text-align:start;unicode-bidi:plaintext;letter-spacing:0!important;word-spacing:normal!important;font:16px/1.85 "Noto Sans Devanagari","Nirmala UI","Arial Unicode MS",sans-serif;font-kerning:normal;font-variant-ligatures:normal}
+.resultText.translated{background:#c7e8cd;border-color:#a9d7b2;color:#182d1d}
 .pageError{margin-top:8px;color:var(--danger);font-size:12px;white-space:pre-wrap}
 .pageActions button{padding:7px 10px;font-size:12px}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:10px 20px 28px}
-#fontSize{padding:10px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--ink);width:100%;font-family:inherit}
+#fontSize{padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--field);color:var(--ink);width:100%;font-family:inherit}
 .pdf-export{width:794px;background:white;color:#111;font-family:"Noto Sans Devanagari","Nirmala UI","Arial Unicode MS",sans-serif;letter-spacing:0;word-spacing:normal}
 .pdf-page{width:100%;min-height:1060px;padding:36px 40px;background:#fff;page-break-after:always;break-after:page}
 .pdf-page h2{font-size:18px;color:#173b35;border-bottom:1px solid #dce6dc;padding-bottom:8px}
